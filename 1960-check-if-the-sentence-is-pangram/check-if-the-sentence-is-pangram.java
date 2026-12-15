@@ -1,22 +1,17 @@
 class Solution {
     public boolean checkIfPangram(String sentence) {
-        for(char ch='a';ch <='z';ch++){
-            boolean found=false;
-        
-
-        for(char i=0;i<sentence.length();i++){
-            if(ch == Character.toLowerCase(sentence.charAt(i))){
-                found=true;
-                break;
-            }
-        
+        int freq[]=new int[26];
+        for(int i=0;i<sentence.length();i++){
+            char ch=sentence.charAt(i);
+            freq[ch-'a']++;
         }
-        if(!found){
-            return false;
-         }
+        for(int i=0;i<26;i++){
+            if(freq[i]==0){
+                return false;
+            }
         }
         return true;
 
-    }  
         
     }
+}
